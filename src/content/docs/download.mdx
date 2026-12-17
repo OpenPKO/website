@@ -1,0 +1,93 @@
+---
+title: Download
+description: Download the OpenPKO client and install it on Windows, macOS or Linux.
+template: splash
+---
+
+import { Aside, Steps } from '@astrojs/starlight/components';
+import DownloadButtons from '../../components/DownloadButtons.astro';
+import HelpTest from '../../components/HelpTest.astro';
+
+<DownloadButtons />
+
+<Aside title="Why does my OS warn me?">
+	Code signing costs money, so OpenPKO builds aren't signed yet. Windows and macOS warn you about unsigned apps the
+	first time you open them. Every build is made by our public release workflow from the public source code.
+</Aside>
+
+## Windows
+
+<Steps>
+
+1. Unzip the download. You'll get an `OpenPKO` folder: that's your game folder.
+2. Run `OpenPKO.exe`.
+3. If you see "Windows protected your PC", click **More info**, then **Run anyway**.
+
+</Steps>
+
+Smart App Control blocks every unsigned app and can't be bypassed. If it's turned on, OpenPKO won't start.
+
+## macOS
+
+For macOS Sequoia and later:
+
+<Steps>
+
+1. Open the `.dmg` and drag OpenPKO to Applications.
+2. Open OpenPKO. When macOS says it can't verify the app, click **Done**.
+3. Go to **System Settings → Privacy & Security**, find the message about OpenPKO and click **Open Anyway**. Confirm
+   when asked.
+4. Open OpenPKO again.
+
+</Steps>
+
+Right-clicking the app and choosing **Open** no longer gets you past this warning.
+
+Still blocked? Run this in Terminal:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/OpenPKO.app
+```
+
+## Linux
+
+Extract the archive and run `OpenPKO.x86_64` from the `OpenPKO` folder. There are no warnings to get past.
+
+## Content
+
+OpenPKO is just the game client. The game content and the server address come from the server you play on. OpenPKO
+only works with servers that publish content for it, so if your server's website doesn't offer it, ask the server
+owner.
+
+The content comes as a zip with a `content` folder inside. Extract it:
+
+- On Windows and Linux, into your game folder, so `content` sits next to `OpenPKO.exe` or `OpenPKO.x86_64`.
+- On macOS, into `~/Library/Application Support/OpenPKO`. In Finder, choose **Go → Go to Folder** and paste that
+  path.
+
+If the content is missing, OpenPKO shows where it's looking and gives you an **Open folder** button that takes you
+there. Extract the content into that folder and restart the game.
+
+## Join a server
+
+<Steps>
+
+1. In the main menu, click **Online**.
+2. Click **Add server**, enter a name plus the host and port from your server's website, and click **Save server**.
+3. Select the server and click **Join server**.
+4. Log in.
+
+</Steps>
+
+You create your account on the server's website, not in the client.
+
+## Update
+
+Download the new version and replace the old one:
+
+- On Windows and Linux, extract it where the old version is, so the new `OpenPKO` folder overwrites the old one.
+- On macOS, drag the new app to Applications and replace the old one.
+
+Your content and settings are kept.
+
+<HelpTest />

@@ -1,0 +1,28 @@
+---
+import { LinkButton } from '@astrojs/starlight/components';
+import { site } from '../site.config';
+
+const playtestAddress = new URL(site.playtest).host;
+---
+
+<section class="help-test" aria-labelledby="help-test-openpko">
+	<h2 id="help-test-openpko">Help test OpenPKO</h2>
+	<p>Download OpenPKO and try it on the playtest server.</p>
+	<p class="not-content"><LinkButton href={site.playtest}>{playtestAddress}</LinkButton></p>
+	<p class="help-test-note">The server may be reset or go offline.</p>
+	<p>Running your own server? <a href="/docs/">See the docs.</a></p>
+</section>
+
+<style>
+	.help-test {
+		margin-block-start: 3rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 1.5rem;
+		background: var(--sl-color-gray-6);
+	}
+	.help-test-note {
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+</style>

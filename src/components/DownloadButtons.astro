@@ -1,0 +1,204 @@
+---
+import { site } from '../site.config';
+import { releasesPage, type Platform } from '../scripts/latest-release';
+
+interface Group {
+	os: 'windows' | 'macos' | 'linux';
+	title: string;
+	buttons: { platform: Platform; label: string }[];
+	hint?: string;
+}
+
+const groups: Group[] = [
+	{ os: 'windows', title: 'Windows', buttons: [{ platform: 'windows-x64', label: 'Download for Windows' }] },
+	{
+		os: 'macos',
+		title: 'macOS',
+		buttons: [
+			{ platform: 'macos-arm64', label: 'Apple Silicon (M1 or newer)' },
+			{ platform: 'macos-x64', label: 'Intel Mac' },
+		],
+		hint: 'Apple menu → About This Mac → Chip',
+	},
+	{ os: 'linux', title: 'Linux', buttons: [{ platform: 'linux-x64', label: 'Download for Linux' }] },
+];
+---
+
+<div class="downloads not-content" data-downloads data-repository={site.clientReleaseRepository}>
+	<p class="downloads-soon" data-soon hidden>First public release coming soon.</p>
+	<div class="downloads-groups" data-groups>
+		{
+			groups.map(({ os, title, buttons, hint }) => (
+				<section class="downloads-group" data-os={os} aria-labelledby={`downloads-${os}`}>
+					<p class="downloads-os" id={`downloads-${os}`}>{title}</p>
+					<div class="downloads-buttons">
+						{buttons.map(({ platform, label }) => (
+							<a class="download-button" href={releasesPage(site.clientReleaseRepository)} data-platform={platform}>
+								<span class="download-label">{label}</span>
+								<span class="download-meta" data-meta />
+							</a>
+						))}
+					</div>
+					{hint && <p class="downloads-hint">{hint}</p>}
+				</section>
+			))
+		}
+	</div>
+</div>
+
+<style>
+	.downloads {
+		margin-block: 1rem 2.5rem;
+	}
+	.downloads-soon {
+		font-family: var(--pko-font-heading);
+		font-size: var(--sl-text-h3);
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+	.downloads-groups {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+	.downloads-groups[hidden] {
+		display: none;
+	}
+	.downloads-os {
+		margin-block-end: 0.5rem;
+		font-family: var(--pko-font-heading);
+		font-size: var(--sl-text-lg);
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+	.downloads-buttons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+	.download-button {
+		display: inline-flex;
+		flex-direction: column;
+		gap: 0.125rem;
+		min-width: 14rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		padding: 0.75rem 1.25rem;
+		background: var(--sl-color-gray-6);
+		color: var(--sl-color-white);
+		text-decoration: none;
+	}
+	.download-button:hover {
+		border-color: var(--sl-color-accent);
+	}
+	.download-label {
+		font-weight: 600;
+	}
+	.download-meta {
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.download-meta:empty {
+		display: none;
+	}
+	.downloads-hint {
+		margin-block-start: 0.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+
+	.downloads-group.is-visitor .downloads-buttons .download-button {
+		border-color: var(--sl-color-accent);
+		background: var(--sl-color-accent);
+		color: var(--sl-color-text-invert);
+	}
+	.downloads-group.is-visitor .download-meta {
+		color: inherit;
+	}
+	.downloads-group.is-visitor .downloads-buttons .download-button:hover {
+		background: color-mix(in srgb, var(--sl-color-accent) 85%, var(--sl-color-white));
+	}
+	.downloads-group.is-visitor + .downloads-group {
+		border-block-start: 1px solid var(--sl-color-hairline);
+		padding-block-start: 1.5rem;
+	}
+</style>
+
+<script>
+	import { findFile, formatSize, readLatestRelease, type Platform } from '../scripts/latest-release';
+
+	type Os = 'windows' | 'macos' | 'linux';
+
+	function detectOs(): Os | null {
+		const agent = navigator.userAgent;
+
+		if (/Android|iPhone|iPad|CrOS/i.test(agent)) {
+			return null;
+		}
+
+		const platform = (navigator as Navigator & { userAgentData?: { platform?: string } }).userAgentData?.platform;
+		const text = `${platform ?? ''} ${navigator.platform} ${agent}`;
+
+		if (/\bWin/i.test(text)) {
+			return 'windows';
+		}
+
+		if (/\bMac/i.test(text)) {
+			return 'macos';
+		}
+
+		if (/\bLinux/i.test(text)) {
+			return 'linux';
+		}
+
+		return null;
+	}
+
+	function putVisitorOsFirst(downloads: HTMLElement): void {
+		const os = detectOs();
+		const groups = downloads.querySelector<HTMLElement>('[data-groups]');
+		const group = os && groups?.querySelector<HTMLElement>(`[data-os="${os}"]`);
+
+		if (groups && group) {
+			group.classList.add('is-visitor');
+			groups.prepend(group);
+		}
+	}
+
+	async function showRelease(downloads: HTMLElement): Promise<void> {
+		const repository = downloads.dataset.repository;
+
+		if (!repository) {
+			return;
+		}
+
+		const answer = await readLatestRelease(repository);
+
+		if (answer.status === 'none') {
+			downloads.querySelector<HTMLElement>('[data-soon]')!.hidden = false;
+			downloads.querySelector<HTMLElement>('[data-groups]')!.hidden = true;
+
+			return;
+		}
+
+		if (answer.status !== 'found') {
+			return;
+		}
+
+		const { release } = answer;
+
+		for (const button of downloads.querySelectorAll<HTMLAnchorElement>('[data-platform]')) {
+			const file = findFile(release, 'client', button.dataset.platform as Platform);
+
+			button.href = file ? file.url : release.url;
+			button.querySelector('[data-meta]')!.textContent = file
+				? `${release.version} · ${formatSize(file.size)}`
+				: release.version;
+		}
+	}
+
+	for (const downloads of document.querySelectorAll<HTMLElement>('[data-downloads]')) {
+		putVisitorOsFirst(downloads);
+		void showRelease(downloads);
+	}
+</script>
