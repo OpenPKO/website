@@ -1,0 +1,60 @@
+---
+import { site } from '../site.config';
+
+const links = [
+	{ label: 'Download', href: '/download/' },
+	{ label: 'Docs', href: '/docs/' },
+	{ label: 'GitHub', href: site.github },
+	{ label: 'Discord', href: '/discord/' },
+	{ label: 'Donate', href: site.donate },
+].filter((link) => link.href);
+
+const isCurrent = (href: string) => href.startsWith('/') && Astro.url.pathname.startsWith(href);
+---
+
+<nav aria-label="Site">
+	<ul>
+		{
+			links.map(({ label, href }) => (
+				<li>
+					<a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+						{label}
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>
+
+<style>
+	nav {
+		min-width: 0;
+	}
+	ul {
+		display: flex;
+		gap: 0.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		overflow-x: auto;
+	}
+	a {
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+		text-decoration: none;
+		white-space: nowrap;
+	}
+	a:hover {
+		color: var(--sl-color-white);
+	}
+	a[aria-current='page'] {
+		color: var(--sl-color-text-accent);
+	}
+
+	@media (width >= 50rem) {
+		ul {
+			gap: 1.25rem;
+		}
+	}
+</style>

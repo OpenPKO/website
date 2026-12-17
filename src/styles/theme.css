@@ -1,0 +1,66 @@
+:root,
+::backdrop {
+	--pko-ink: #f2f3f4;
+	--pko-surface-window: #141517;
+	--pko-surface-raised: #1c1d20;
+	--pko-accent: #ffd35c;
+	--pko-accent-text: #ffd35c;
+	--pko-text-on-accent-text: #1c1604;
+	--pko-text-link: #9ccfff;
+
+	--pko-font-heading: 'Barlow', var(--sl-font-system);
+}
+
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+	--pko-ink: #142536;
+	--pko-surface-window: #f2f5f8;
+	--pko-surface-raised: #ffffff;
+	--pko-accent: #f2c14e;
+	--pko-accent-text: #8f6306;
+	--pko-text-on-accent-text: var(--pko-surface-raised);
+	--pko-text-link: #1f62a6;
+}
+
+:root,
+::backdrop {
+	--sl-color-white: var(--pko-ink);
+	--sl-color-gray-1: color-mix(in srgb, var(--pko-ink) 90%, var(--pko-surface-window));
+	--sl-color-gray-2: color-mix(in srgb, var(--pko-ink) 75%, var(--pko-surface-window));
+	--sl-color-gray-3: color-mix(in srgb, var(--pko-ink) 60%, var(--pko-surface-window));
+	--sl-color-gray-4: color-mix(in srgb, var(--pko-ink) 40%, var(--pko-surface-window));
+	--sl-color-gray-5: color-mix(in srgb, var(--pko-ink) 16%, var(--pko-surface-window));
+	--sl-color-gray-6: color-mix(in srgb, var(--pko-ink) 8%, var(--pko-surface-window));
+	--sl-color-gray-7: var(--pko-surface-raised);
+	--sl-color-black: var(--pko-surface-window);
+
+	--sl-color-accent-low: color-mix(in srgb, var(--pko-accent) 20%, var(--pko-surface-window));
+	--sl-color-accent: var(--pko-accent);
+	--sl-color-accent-high: var(--pko-accent-text);
+
+	--sl-color-text-accent: var(--pko-accent-text);
+	--sl-color-text-invert: var(--pko-text-on-accent-text);
+	--sl-color-bg-accent: var(--pko-accent-text);
+	--sl-color-bg-nav: var(--pko-surface-raised);
+	--sl-color-bg-sidebar: var(--pko-surface-raised);
+	--sl-color-bg-inline-code: var(--sl-color-gray-5);
+	--sl-color-hairline-light: var(--sl-color-gray-5);
+	--sl-color-hairline: var(--sl-color-gray-6);
+	--sl-color-hairline-shade: var(--sl-color-gray-6);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--pko-font-heading);
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+	color: var(--pko-text-link);
+}
+.sl-markdown-content a:hover:not(:where(.not-content *)) {
+	color: var(--sl-color-white);
+}
