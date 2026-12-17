@@ -1,0 +1,40 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import AboutBanner from '../components/AboutBanner.astro';
+import GetInvolved from '../components/GetInvolved.astro';
+import Screenshots from '../components/Screenshots.astro';
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'OpenPKO',
+		template: 'splash',
+		head: [{ tag: 'title', content: 'OpenPKO' }],
+		hero: { tagline: 'An open-source client for Tales of Pirates.' },
+	}}
+>
+	<div class="home not-content">
+		<div class="home-full-width home-screenshots"><Screenshots /></div>
+		<div class="home-full-width"><AboutBanner /></div>
+		<div class="home-involved"><GetInvolved /></div>
+	</div>
+</StarlightPage>
+
+<style>
+	:global(main) {
+		container-type: inline-size;
+	}
+	:global(.sl-container) {
+		margin-inline: auto;
+	}
+
+	.home-full-width {
+		margin-inline: calc(50% - 50cqw);
+	}
+	.home-screenshots {
+		padding-block-end: 5.5rem;
+	}
+	.home-involved {
+		padding-block-start: 4.5rem;
+	}
+</style>

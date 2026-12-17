@@ -1,0 +1,122 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { site } from '../site.config';
+---
+
+<section class="involved not-content" aria-labelledby="get-involved">
+	<h2 id="get-involved">Get involved</h2>
+	<div class="involved-cards">
+		<div class="involved-card">
+			<h3>Help test OpenPKO</h3>
+			<p>
+				Help test the OpenPKO client on the playtest server. Your feedback is always welcome and helps me improve the client.
+			</p>
+			<p>
+				OpenPKO is a work in progress, and your feedback plays an important role in shaping its development.
+			</p>
+			<div class="involved-links">
+				<a class="involved-primary" href={site.playtest}>Join the playtest</a>
+			</div>
+		</div>
+		<div class="involved-card">
+			<h3>Contribute</h3>
+			<p>
+				OpenPKO is an open-source project built with C# and Godot. There are many ways to get involved, whether you're interested in contributing code, fixing bugs, or helping shape the project.
+			</p>
+			<p>
+				Check out the source code on GitHub, submit pull requests, report issues, or join the discussion on Discord.
+			</p>
+			<div class="involved-links">
+				<a class="involved-secondary" href={site.github}><Icon name="github" />GitHub</a>
+				<a class="involved-secondary" href="/discord/"><Icon name="discord" />Discord</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.involved {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+	}
+	h2 {
+		margin: 0;
+		font-size: 2.5rem;
+		font-weight: 600;
+		line-height: 1.1;
+		color: var(--sl-color-white);
+	}
+	.involved-cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(18.75rem, 100%), 1fr));
+		gap: 1.5rem;
+	}
+	.involved-card {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.75rem;
+		border: 1px solid var(--sl-color-gray-6);
+		border-radius: 1rem;
+		padding: 1.75rem;
+		background: var(--pko-surface-raised);
+	}
+	h3 {
+		margin: 0;
+		font-size: 1.625rem;
+		font-weight: 600;
+		line-height: 1.2;
+		color: var(--sl-color-white);
+	}
+	p {
+		margin: 0;
+		font-size: 1.0625rem;
+		line-height: 1.55;
+		color: var(--sl-color-gray-2);
+	}
+	.involved-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-block-start: auto;
+		padding-block-start: 0.75rem;
+	}
+	.involved-primary,
+	.involved-secondary {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.625rem;
+		box-sizing: border-box;
+		min-height: 3rem;
+		border-radius: 999rem;
+		font-family: var(--pko-font-heading);
+		font-size: 1.0625rem;
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.involved-primary {
+		padding-inline: 1.5rem;
+		background: var(--pko-accent);
+		color: var(--pko-text-on-accent);
+	}
+	.involved-primary:hover {
+		background: var(--pko-accent-hover);
+	}
+	.involved-secondary {
+		border: 1px solid var(--sl-color-gray-5);
+		padding-inline: 1.25rem;
+		color: var(--sl-color-white);
+	}
+	.involved-secondary:hover {
+		border-color: var(--sl-color-white);
+	}
+	.involved-secondary :global(svg) {
+		font-size: 1.375rem;
+	}
+	.involved-primary:focus-visible,
+	.involved-secondary:focus-visible {
+		outline: 2px solid var(--sl-color-white);
+		outline-offset: 3px;
+	}
+</style>

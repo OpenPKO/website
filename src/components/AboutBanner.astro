@@ -1,0 +1,120 @@
+---
+import { Image } from 'astro:assets';
+import harborFort from '../assets/screenshots/harbor-fort.jpg';
+---
+
+<section class="about not-content" aria-labelledby="about-openpko">
+	<Image
+		class="about-picture"
+		src={harborFort}
+		alt="A harbor fort with cannons beside wooden docks"
+		widths={[1280, 1920, 2560]}
+		sizes="100vw"
+	/>
+	<div class="about-shade" aria-hidden="true"></div>
+	<div class="about-wrap">
+		<div class="about-panel">
+			<h2 id="about-openpko">About OpenPKO</h2>
+			<p>
+				The game you remember, with a client built for today. OpenPKO aims to preserve the original game experience
+				while removing some of the limitations of the original client.
+			</p>
+			<p>
+				Enjoy smoother gameplay, improved visuals, a cleaner interface and support for Windows, Linux and macOS.
+				Whether you're exploring familiar places or joining a new server, OpenPKO makes it easier to get back into
+				the game.
+			</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.about {
+		position: relative;
+		display: flex;
+		align-items: flex-end;
+		box-sizing: border-box;
+		min-height: 45rem;
+		border-block: 1px solid var(--sl-color-gray-6);
+		padding-block: 4rem;
+		overflow: hidden;
+	}
+	.about-picture {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 60% 50%;
+		filter: brightness(0.8) saturate(0.85);
+	}
+	.about-shade {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			to right,
+			color-mix(in srgb, var(--pko-surface-window) 88%, transparent) 0%,
+			color-mix(in srgb, var(--pko-surface-window) 60%, transparent) 35%,
+			transparent 70%
+		);
+	}
+	.about-wrap {
+		position: relative;
+		box-sizing: border-box;
+		width: 100%;
+		max-width: calc(var(--sl-content-width) + 2 * var(--sl-content-pad-x));
+		margin-inline: auto;
+		padding-inline: var(--sl-content-pad-x);
+	}
+	.about-panel {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		box-sizing: border-box;
+		max-width: 35rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 1rem;
+		padding: 2.5rem;
+		background: var(--pko-surface-raised);
+	}
+	h2 {
+		margin: 0 0 0.25rem;
+		font-size: 2.5rem;
+		font-weight: 600;
+		line-height: 1.1;
+		color: var(--sl-color-white);
+	}
+	p {
+		margin: 0;
+		font-size: 1.0625rem;
+		line-height: 1.6;
+		text-wrap: pretty;
+		color: var(--sl-color-gray-2);
+	}
+
+	@media (width < 56.25rem) {
+		.about {
+			display: block;
+			min-height: 0;
+			padding: 0;
+		}
+		.about-picture {
+			position: static;
+			height: auto;
+			aspect-ratio: 16 / 10;
+			filter: none;
+		}
+		.about-shade {
+			display: none;
+		}
+		.about-wrap {
+			padding: 0;
+		}
+		.about-panel {
+			max-width: none;
+			border: 0;
+			border-radius: 0;
+			padding: 3rem 1.25rem;
+		}
+	}
+</style>

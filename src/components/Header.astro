@@ -1,11 +1,14 @@
 ---
 import { Image } from 'astro:assets';
+import { Icon } from '@astrojs/starlight/components';
 import Search from '@astrojs/starlight/components/Search.astro';
 import icon from '../assets/icon.png';
 import SiteNav from './SiteNav.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../site.config';
 
 const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+const showSearch = Astro.url.pathname !== '/';
 ---
 
 <div class="header">
@@ -13,9 +16,13 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 		<Image src={icon} alt="" width={64} height={64} loading="eager" />
 		<span translate="no">{siteTitle}</span>
 	</a>
-	<div class="search print:hidden"><Search /></div>
+	<div class="search print:hidden">{showSearch && <Search />}</div>
 	<div class="nav print:hidden"><SiteNav /></div>
-	<div class="theme print:hidden"><ThemeToggle /></div>
+	<div class="actions print:hidden">
+		<a class="social" href={site.github} aria-label="GitHub"><Icon name="github" /></a>
+		<a class="social" href="/discord/" aria-label="Discord"><Icon name="discord" /></a>
+		<ThemeToggle />
+	</div>
 </div>
 
 <style>
@@ -47,6 +54,27 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 	.search {
 		display: flex;
 		margin-inline-start: auto;
+	}
+
+	.actions {
+		display: flex;
+		align-items: center;
+	}
+	.social {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		color: var(--sl-color-gray-2);
+		font-size: 1.375rem;
+	}
+	.social:hover {
+		color: var(--sl-color-white);
+	}
+	.social:focus-visible {
+		outline: 2px solid var(--sl-color-white);
+		outline-offset: -2px;
 	}
 
 	.nav {

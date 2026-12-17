@@ -4,6 +4,8 @@
 	--pko-surface-window: #141517;
 	--pko-surface-raised: #1c1d20;
 	--pko-accent: #ffd35c;
+	--pko-accent-hover: #ffe08a;
+	--pko-text-on-accent: #1c1604;
 	--pko-accent-text: #ffd35c;
 	--pko-text-on-accent-text: #1c1604;
 	--pko-text-link: #9ccfff;
@@ -17,6 +19,8 @@
 	--pko-surface-window: #f2f5f8;
 	--pko-surface-raised: #ffffff;
 	--pko-accent: #f2c14e;
+	--pko-accent-hover: #f4c963;
+	--pko-text-on-accent: #2a1f04;
 	--pko-accent-text: #8f6306;
 	--pko-text-on-accent-text: var(--pko-surface-raised);
 	--pko-text-link: #1f62a6;

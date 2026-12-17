@@ -1,0 +1,52 @@
+---
+import { site } from '../site.config';
+---
+
+<span class="release-badge" data-release-badge data-repository={site.clientReleaseRepository}>
+	<span class="release-badge-dot" aria-hidden="true"></span>
+	<span data-release-badge-text>Early development</span>
+</span>
+
+<style>
+	.release-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 999rem;
+		padding: 0.25rem 0.875rem 0.25rem 0.625rem;
+		font-family: var(--pko-font-heading);
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+		color: var(--sl-color-gray-2);
+	}
+	.release-badge-dot {
+		width: 0.5rem;
+		height: 0.5rem;
+		border-radius: 50%;
+		background: var(--pko-accent);
+	}
+</style>
+
+<script>
+	import { readLatestRelease } from '../scripts/latest-release';
+
+	async function showVersion(badge: HTMLElement): Promise<void> {
+		const repository = badge.dataset.repository;
+		const text = badge.querySelector<HTMLElement>('[data-release-badge-text]');
+
+		if (!repository || !text) {
+			return;
+		}
+
+		const answer = await readLatestRelease(repository);
+
+		if (answer.status === 'found') {
+			text.textContent = `${text.textContent?.trim()} · ${answer.release.version}`;
+		}
+	}
+
+	for (const badge of document.querySelectorAll<HTMLElement>('[data-release-badge]')) {
+		void showVersion(badge);
+	}
+</script>
