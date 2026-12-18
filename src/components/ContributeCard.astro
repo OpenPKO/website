@@ -1,0 +1,18 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { site } from '../site.config';
+import InvolvedCard from './InvolvedCard.astro';
+---
+
+<InvolvedCard title="Contribute">
+	<p>
+		OpenPKO is an open-source project built with C# and Godot. There are many ways to get involved, whether you're interested in contributing code, fixing bugs, or helping shape the project.
+	</p>
+	<p>
+		Check out the source code on GitHub, submit pull requests, report issues, or join the discussion on Discord.
+	</p>
+	<Fragment slot="links">
+		<a class="involved-secondary" href={site.github}><Icon name="github" />GitHub</a>
+		<a class="involved-secondary" href="/discord/"><Icon name="discord" />Discord</a>
+	</Fragment>
+</InvolvedCard>

@@ -1,0 +1,95 @@
+---
+title: Converting content
+description: Convert your server's Tales of Pirates client into OpenPKO content.
+---
+
+import { Aside, Steps, TabItem, Tabs } from '@astrojs/starlight/components';
+import ConversionToolLinks from '../../../../components/ConversionToolLinks.astro';
+
+<Aside type="caution" title="The converted format is not final yet">
+	A newer OpenPKO version may change the format of the converted files and need a new conversion.
+</Aside>
+
+<Aside type="note">
+	Manual conversion and installation are temporary. In a future version, the server sends its content to the client
+	automatically when a player joins.
+</Aside>
+
+OpenPKO players get the game content from the server they play on. Convert your server's client with the conversion
+tool and publish the converted content.
+
+## Prerequisites
+
+- The whole original client folder used by your server.
+- The text tables in `scripts/table`. Binary tables (`.bin`) aren't supported.
+
+OpenPKO is designed to be compatible with
+[SatisfyTeam's DX9 client](https://github.com/mothannakhzaleh/TalesOfPirateDX9) and server protocol. The conversion
+tool is built around this client format and it may not work with clients that use different formats.
+
+## Convert the client
+
+<Tabs syncKey="os">
+<TabItem label="Windows">
+<Steps>
+
+1. Download the conversion tool.
+
+   <ConversionToolLinks platforms={['windows-x64']} />
+
+2. Extract the ZIP archive.
+3. Open PowerShell in the extracted folder and run:
+
+   ```powershell
+   .\Top.Conversion.Cli.exe --source "C:\Games\Tales of Pirates" --out "C:\OpenPKO\content"
+   ```
+
+</Steps>
+</TabItem>
+<TabItem label="macOS">
+<Steps>
+
+1. Download the conversion tool for your Mac (Apple menu → About This Mac → Chip).
+
+   <ConversionToolLinks platforms={['macos-arm64', 'macos-x64']} />
+
+2. Extract the ZIP archive.
+3. Open Terminal in the extracted folder and remove the quarantine attribute:
+
+   ```sh
+   xattr -d com.apple.quarantine Top.Conversion.Cli
+   ```
+
+4. Run:
+
+   ```sh
+   ./Top.Conversion.Cli --source ~/games/tales-of-pirates --out ~/openpko/content
+   ```
+
+</Steps>
+</TabItem>
+<TabItem label="Linux">
+<Steps>
+
+1. Download the conversion tool.
+
+   <ConversionToolLinks platforms={['linux-x64']} />
+
+2. Extract the archive.
+3. Open a terminal in the extracted folder and run:
+
+   ```sh
+   ./Top.Conversion.Cli --source ~/games/tales-of-pirates --out ~/openpko/content
+   ```
+
+</Steps>
+</TabItem>
+</Tabs>
+
+`--source` specifies the client folder. `--out` specifies the output folder. If `--out` is omitted, the tool writes to
+`artifacts/content` in the current working directory.
+
+Delete the output folder before running the tool. The tool overwrites existing files but doesn't remove files that are
+no longer generated.
+
+Run the tool with `--help` to see all available options.

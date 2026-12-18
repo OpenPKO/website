@@ -125,7 +125,7 @@ const groups: Group[] = [
 </style>
 
 <script>
-	import { findFile, formatSize, readLatestRelease, type Platform } from '../scripts/latest-release';
+	import { fillReleaseLinks, readLatestRelease } from '../scripts/latest-release';
 
 	type Os = 'windows' | 'macos' | 'linux';
 
@@ -185,16 +185,7 @@ const groups: Group[] = [
 			return;
 		}
 
-		const { release } = answer;
-
-		for (const button of downloads.querySelectorAll<HTMLAnchorElement>('[data-platform]')) {
-			const file = findFile(release, 'client', button.dataset.platform as Platform);
-
-			button.href = file ? file.url : release.url;
-			button.querySelector('[data-meta]')!.textContent = file
-				? `${release.version} · ${formatSize(file.size)}`
-				: release.version;
-		}
+		fillReleaseLinks(downloads, answer.release, 'client');
 	}
 
 	for (const downloads of document.querySelectorAll<HTMLElement>('[data-downloads]')) {

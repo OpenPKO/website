@@ -1,0 +1,14 @@
+---
+import { site } from '../site.config';
+import InvolvedCard from './InvolvedCard.astro';
+---
+
+<InvolvedCard title="Help test OpenPKO">
+	<p>
+		Help test the OpenPKO client on the playtest server. Your feedback is always welcome and helps me improve the client.
+	</p>
+	<p>
+		OpenPKO is a work in progress, and your feedback plays an important role in shaping its development.
+	</p>
+	<a slot="links" class="involved-primary" href={site.playtest}>Join the playtest</a>
+</InvolvedCard>

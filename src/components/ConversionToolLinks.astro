@@ -1,0 +1,88 @@
+---
+import { site } from '../site.config';
+import { conversionToolFileName, releasesPage, type Platform } from '../scripts/latest-release';
+
+interface Props {
+	platforms: Platform[];
+}
+
+const labels: Record<Platform, string> = {
+	'windows-x64': 'Download for Windows',
+	'macos-arm64': 'Apple Silicon (M1 or newer)',
+	'macos-x64': 'Intel Mac',
+	'linux-x64': 'Download for Linux',
+};
+
+const { platforms } = Astro.props;
+const releases = releasesPage(site.conversionToolReleaseRepository);
+---
+
+<div data-conversion-tool data-repository={site.conversionToolReleaseRepository}>
+	<p data-fallback>
+		Download{' '}
+		{
+			platforms.map((platform, index) => (
+				<>
+					{index > 0 && ' or '}
+					<code>{conversionToolFileName(platform, '<version>')}</code>
+				</>
+			))
+		}{' '}
+		from the <a href={releases}>releases page</a>.
+	</p>
+	<ul data-links hidden>
+		{
+			platforms.map((platform) => (
+				<li>
+					<a href={releases} data-platform={platform}>
+						{labels[platform]}
+						<span class="conversion-tool-meta" data-meta />
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</div>
+
+<style>
+	.conversion-tool-meta {
+		margin-inline-start: 0.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+</style>
+
+<script>
+	import { fillReleaseLinks, findFile, readLatestRelease, type Platform } from '../scripts/latest-release';
+
+	async function showRelease(container: HTMLElement): Promise<void> {
+		const repository = container.dataset.repository;
+
+		if (!repository) {
+			return;
+		}
+
+		const answer = await readLatestRelease(repository);
+
+		if (answer.status !== 'found') {
+			return;
+		}
+
+		const { release } = answer;
+		const links = [...container.querySelectorAll<HTMLAnchorElement>('[data-platform]')];
+		const hasTool = links.some((link) => findFile(release, 'conversion-tool', link.dataset.platform as Platform));
+
+		if (!hasTool) {
+			return;
+		}
+
+		fillReleaseLinks(container, release, 'conversion-tool');
+
+		container.querySelector<HTMLElement>('[data-links]')!.hidden = false;
+		container.querySelector<HTMLElement>('[data-fallback]')!.hidden = true;
+	}
+
+	for (const container of document.querySelectorAll<HTMLElement>('[data-conversion-tool]')) {
+		void showRelease(container);
+	}
+</script>

@@ -39,7 +39,10 @@ export default defineConfig({
 						]
 					: []),
 			],
-			sidebar: [{ label: 'Overview', slug: 'docs' }],
+			sidebar: [
+				{ label: 'Overview', slug: 'docs' },
+				{ label: 'Server owners', items: [{ autogenerate: { directory: 'docs/server-owners' } }] },
+			],
 		}),
 	],
 });

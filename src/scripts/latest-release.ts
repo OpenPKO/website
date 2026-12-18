@@ -18,6 +18,17 @@ export type Program = 'client' | 'conversion-tool';
 
 const conversionToolPrefix = 'OpenPKO-Conversion-';
 
+const conversionToolArchives: Record<Platform, string> = {
+	'windows-x64': 'zip',
+	'linux-x64': 'tar.gz',
+	'macos-arm64': 'zip',
+	'macos-x64': 'zip',
+};
+
+export function conversionToolFileName(platform: Platform, version: string): string {
+	return `${conversionToolPrefix}${version}-${platform}.${conversionToolArchives[platform]}`;
+}
+
 export function releasesPage(repository: string): string {
 	return `https://github.com/${repository}/releases`;
 }
@@ -41,6 +52,17 @@ export function findFile(release: Release, program: Program, platform: Platform)
 			file.name.startsWith(conversionToolPrefix) === (program === 'conversion-tool') &&
 			file.name.includes(`-${platform}.`),
 	);
+}
+
+export function fillReleaseLinks(container: ParentNode, release: Release, program: Program): void {
+	for (const link of container.querySelectorAll<HTMLAnchorElement>('[data-platform]')) {
+		const file = findFile(release, program, link.dataset.platform as Platform);
+
+		link.href = file ? file.url : release.url;
+		link.querySelector('[data-meta]')!.textContent = file
+			? `${release.version} · ${formatSize(file.size)}`
+			: release.version;
+	}
 }
 
 export function formatSize(bytes: number): string {
