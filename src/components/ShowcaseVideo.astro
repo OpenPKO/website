@@ -1,42 +1,27 @@
 ---
-import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
 import { site } from '../site.config';
 import { youTubeVideoId } from '../scripts/youtube';
 
 interface Props {
-	poster: ImageMetadata;
-	alt: string;
 	class?: string;
 }
 
-const { poster, alt, class: className } = Astro.props;
-const videoId = site.video ? youTubeVideoId(site.video) : null;
+const { class: className } = Astro.props;
+const videoId = youTubeVideoId(site.video);
 ---
 
 <div class:list={['showcase-video', 'not-content', className]}>
-	<Image
-		class="showcase-video-poster"
-		src={poster}
-		alt={alt}
-		widths={[800, 1600]}
-		sizes="(min-width: 67.5rem) 36rem, 100vw"
-		loading="eager"
-	/>
-	{
-		videoId && (
-			<a
-				class="showcase-video-play"
-				href={`https://www.youtube.com/watch?v=${videoId}`}
-				data-video-id={videoId}
-				aria-label="Play the OpenPKO showcase video"
-			>
-				<svg viewBox="0 0 24 24" aria-hidden="true">
-					<path d="M8 5v14l11-7z" />
-				</svg>
-			</a>
-		)
-	}
+	<img class="showcase-video-poster" src={`https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`} alt="" />
+	<a
+		class="showcase-video-play"
+		href={`https://www.youtube.com/watch?v=${videoId}`}
+		data-video-id={videoId}
+		aria-label="Play the OpenPKO showcase video"
+	>
+		<svg viewBox="0 0 24 24" aria-hidden="true">
+			<path d="M8 5v14l11-7z" />
+		</svg>
+	</a>
 </div>
 
 <style>
