@@ -1,0 +1,52 @@
+---
+interface Props {
+	id: string;
+	title: string;
+}
+
+const { id, title } = Astro.props;
+---
+
+<section class="guide-section" aria-labelledby={id}>
+	<div class="guide-intro">
+		<h2 id={id}>{title}</h2>
+		<slot name="intro" />
+	</div>
+	<div class="guide-body">
+		<slot />
+	</div>
+</section>
+
+<style>
+	.guide-section {
+		display: grid;
+		gap: 1.5rem 4rem;
+		margin: 0;
+		border-block-start: 1px solid var(--sl-color-gray-5);
+		padding-block: 3rem;
+	}
+	.guide-intro,
+	.guide-body {
+		min-width: 0;
+		margin: 0;
+	}
+	h2 {
+		margin: 0;
+		font-size: 2rem;
+		font-weight: 600;
+		line-height: 1.1;
+		color: var(--sl-color-white);
+	}
+	.guide-intro > :global(p) {
+		margin-block-start: 1rem;
+		font-size: var(--sl-text-sm);
+		line-height: 1.6;
+		color: var(--sl-color-gray-2);
+	}
+
+	@media (width >= 56rem) {
+		.guide-section {
+			grid-template-columns: 18rem minmax(0, 1fr);
+		}
+	}
+</style>
