@@ -1,6 +1,7 @@
 import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import { site } from './src/site.config';
+import { socialPreviewHeight, socialPreviewVersion, socialPreviewWidth } from './src/social-preview';
 
 const origin = 'https://openpko.org';
 
@@ -9,7 +10,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'OpenPKO',
-			description: 'An open-source client for Tales of Pirates.',
+			description: site.tagline,
 			favicon: '/favicon.ico',
 			customCss: ['@fontsource/barlow/600.css', './src/styles/theme.css'],
 			components: {
@@ -20,9 +21,16 @@ export default defineConfig({
 				ThemeProvider: './src/components/ThemeProvider.astro',
 			},
 			head: [
-				{ tag: 'meta', attrs: { property: 'og:image', content: `${origin}/social-preview.png` } },
-				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
-				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+				{
+					tag: 'meta',
+					attrs: {
+						property: 'og:image',
+						content: `${origin}/social-preview.png?v=${await socialPreviewVersion()}`,
+					},
+				},
+				{ tag: 'meta', attrs: { property: 'og:image:width', content: String(socialPreviewWidth) } },
+				{ tag: 'meta', attrs: { property: 'og:image:height', content: String(socialPreviewHeight) } },
+				{ tag: 'meta', attrs: { property: 'og:image:alt', content: `OpenPKO: ${site.tagline}` } },
 				...(site.analyticsToken
 					? [
 							{

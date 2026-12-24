@@ -3,6 +3,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import AboutBanner from '../components/AboutBanner.astro';
 import GetInvolved from '../components/GetInvolved.astro';
 import Screenshots from '../components/Screenshots.astro';
+import { site } from '../site.config';
 ---
 
 <StarlightPage
@@ -10,7 +11,7 @@ import Screenshots from '../components/Screenshots.astro';
 		title: 'OpenPKO',
 		template: 'splash',
 		head: [{ tag: 'title', content: 'OpenPKO' }],
-		hero: { tagline: 'An open-source client for Tales of Pirates.' },
+		hero: { tagline: site.tagline },
 	}}
 >
 	<div class="home not-content">
