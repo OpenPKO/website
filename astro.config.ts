@@ -6,9 +6,6 @@ const origin = 'https://openpko.org';
 
 export default defineConfig({
 	site: origin,
-	redirects: {
-		'/discord': site.discordInvite,
-	},
 	integrations: [
 		starlight({
 			title: 'OpenPKO',
@@ -31,7 +28,7 @@ export default defineConfig({
 							{
 								tag: 'script' as const,
 								attrs: {
-									defer: true,
+									type: 'module',
 									src: 'https://static.cloudflareinsights.com/beacon.min.js',
 									'data-cf-beacon': JSON.stringify({ token: site.analyticsToken }),
 								},
